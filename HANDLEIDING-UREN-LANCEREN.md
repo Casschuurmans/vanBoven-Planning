@@ -32,7 +32,7 @@ Later nieuwe medewerker? Stap 3 en 4 herhalen. Je kunt de lijst gewoon aanvullen
 1. Test eerst met 1 of 2 medewerkers op hun telefoon: inloggen, uren invullen, vrij opgeven, week indienen.
 2. Controle beveiliging: `supabase/controle-beveiliging.sql` (zie uitleg bovenin dat bestand).
 3. Een medewerker ziet nooit de planning, ook niet via een direct adres. Dat is in de database afgedwongen.
-4. Een week per ongeluk ingediend? Dat kan kantoor nu alleen via de database heropenen. Het scherm daarvoor komt in fase 3.
+4. Beheerder: in de planning staat nu een tab **Uren**. Daar zie je per week wie heeft ingediend en wat er is ingevuld (klik op een naam). Met **Week heropenen** kan de medewerker weer wijzigen. Dit wordt vastgelegd in de wijzigingshistorie.
 
 ## Goed om te weten
 - Een volle dag is 8 uur. Vrije uren tellen mee. Een week kan pas worden ingediend als alle 5 dagen compleet zijn.
@@ -41,4 +41,4 @@ Later nieuwe medewerker? Stap 3 en 4 herhalen. Je kunt de lijst gewoon aanvullen
 - Wachtwoord vergeten: Supabase > Authentication > Users > de gebruiker > Reset password / nieuw wachtwoord instellen.
 
 ## Nog te bouwen (volgende fases)
-3 beheerdersoverzicht (wie heeft ingediend, week heropenen) · 4 rapporten en Excel-export · 5 accounts aanmaken vanuit de app.
+3b uren van een medewerker als beheerder zelf aanpassen · 4 rapporten en Excel-export · 5 accounts aanmaken vanuit de app.

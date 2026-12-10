@@ -6,6 +6,7 @@ import { mondayOf, todayISO } from './lib/dates';
 import { Login } from './components/Login';
 import { NoAccess } from './components/EmployeeHome';
 import { EmployeeApp } from './components/EmployeeApp';
+import { AdminHours } from './components/AdminHours';
 import { Board } from './components/Board';
 import { AbsencesView, EmployeesView, ProjectsView } from './components/Lists';
 import { AbsenceModal, AssignModal, ConfirmModal, EmployeeModal, ProjectModal } from './components/Modals';
@@ -16,6 +17,7 @@ const TABS: [string, string][] = [
   ['projecten', 'Projecten'],
   ['medewerkers', 'Medewerkers'],
   ['afwezigheid', 'Afwezigheid'],
+  ['uren', 'Uren'],
 ];
 
 type ModalState =
@@ -178,6 +180,7 @@ function Shell({ session }: { session: Session }) {
         {status === 'ready' && tab === 'projecten' && <ProjectsView data={data} ui={ui} />}
         {status === 'ready' && tab === 'medewerkers' && <EmployeesView data={data} ui={ui} actions={actions} />}
         {status === 'ready' && tab === 'afwezigheid' && <AbsencesView data={data} ui={ui} />}
+        {status === 'ready' && tab === 'uren' && <AdminHours data={data} toast={toast} />}
       </main>
 
       {modal?.t === 'assign' && <AssignModal opts={modal.o} data={data} actions={actions} ui={ui} />}
