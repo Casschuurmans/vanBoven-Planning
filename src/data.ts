@@ -212,7 +212,13 @@ export function usePlanningData() {
       },
       async remove(t: TableName, id: string): Promise<void> {
         const { error: er } = await supabase.from(t).delete().eq('id', id);
-        if (er) throw new Error(er.message);
+        if (er) {
+          throw new Error(
+            er.code === '23503'
+              ? 'Dit kan niet worden verwijderd omdat er al uren op zijn geregistreerd. Zet een project in plaats daarvan op Afgerond.'
+              : er.message,
+          );
+        }
         setData((d) => applyDelete(d, t, id));
       },
     }),

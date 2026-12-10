@@ -1,0 +1,92 @@
+/* Urenregistratie voor medewerkers (telefoon eerst). Gebruikt de kleuren uit styles.css. */
+.u-main { max-width: 520px; margin: 0 auto; padding: 14px 14px 130px; }
+.u-h2 { font-size: 18px; margin: 4px 0 12px; }
+.u-sub { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.45; }
+.u-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+
+.u-weekbar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.u-weekbar .mid { flex: 1; text-align: center; }
+.u-weekbar h2 { margin: 0; font-size: 18px; }
+.u-weekbar small { color: var(--muted); }
+.u-nav { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 22px; line-height: 1; cursor: pointer; }
+.u-nav.small { width: 36px; height: 36px; font-size: 20px; }
+.u-nav:disabled { opacity: .35; cursor: default; }
+.u-weekinfo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.u-weekinfo b { color: var(--fg); }
+
+.u-chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.u-chip.done { background: var(--ok-bg); color: var(--ok); }
+.u-chip.open { background: var(--gold-soft); color: var(--gold-ink); }
+.u-chip.part { background: var(--surface-2); color: var(--muted); }
+
+.u-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.u-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; min-height: 76px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.u-day[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary) inset; }
+.u-day .dn { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.u-day .dd { font-size: 18px; font-weight: 700; }
+.u-mark { font-size: 12px; font-weight: 700; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; }
+.u-mark.ok { background: var(--ok); color: #fff; }
+.u-mark.off { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.u-mark.part { background: var(--warn-bg); color: var(--warn); }
+.u-mark.none { color: var(--muted); }
+
+.u-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.u-card.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok-bg) 35%, var(--surface)); }
+.u-dayhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.u-dayhead h3 { margin: 0; font-size: 17px; }
+.u-dayhead small { color: var(--muted); }
+.u-big { font-size: 22px; font-weight: 700; }
+.u-big small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.u-bar { height: 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.u-bar i { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+.u-bar.ok i { background: var(--ok); }
+.u-bar.over i { background: var(--warn-line); }
+.u-msg { font-size: 13.5px; color: var(--muted); }
+.u-msg.ok { color: var(--ok); font-weight: 600; }
+.u-msg.part { color: var(--gold-ink); }
+.u-msg.over { color: var(--warn); background: var(--warn-bg); padding: 8px 10px; border-radius: 8px; }
+.u-empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+
+.u-lines { display: flex; flex-direction: column; gap: 8px; }
+.u-line { display: grid; grid-template-columns: 12px 1fr auto; gap: 4px 10px; align-items: start; text-align: left; width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; }
+button.u-line { cursor: pointer; }
+button.u-line:hover { border-color: var(--gold); }
+.u-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--navy)); margin-top: 5px; }
+.u-line .t { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.u-line .h { font-weight: 700; white-space: nowrap; }
+.u-line .s { grid-column: 2 / 4; color: var(--muted); font-size: 13.5px; white-space: pre-line; overflow-wrap: anywhere; }
+.u-tag { margin-left: 8px; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: var(--gold-soft); color: var(--gold-ink); }
+
+.u-btn { min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+.u-btn.block { width: 100%; }
+.u-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.u-btn.sec { background: var(--surface); }
+.u-btn.danger { color: var(--bad); }
+.u-btn:disabled { opacity: .45; cursor: default; }
+
+.u-locked { display: flex; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--gold-soft); color: var(--gold-ink); font-size: 14px; line-height: 1.4; }
+
+.u-wk { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }
+.u-wk small { color: var(--muted); }
+
+.u-submit { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
+.u-submit .in { max-width: 520px; margin: 0 auto; }
+.u-submit .hint { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+.u-ov { position: fixed; inset: 0; background: rgba(10, 20, 50, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.u-sheet { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--surface); color: var(--fg); border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow); }
+.u-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.u-sheet-head h2 { margin: 0; font-size: 18px; }
+.u-form { display: flex; flex-direction: column; gap: 14px; }
+.u-form .f input, .u-form .f select, .u-form .f textarea { font-size: 16px; padding: 11px 12px; }
+
+.u-stepper { display: grid; grid-template-columns: 56px 1fr 56px; gap: 10px; align-items: stretch; }
+.u-stepper button { height: 56px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 28px; cursor: pointer; }
+.u-stepper button:disabled { opacity: .35; }
+.u-stepper .val { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; border: 1px solid var(--line); border-radius: 12px; }
+.u-stepper .val small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.u-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-quick button { min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.u-quick button:disabled { opacity: .4; }
+
+.u-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); background: var(--head); color: var(--head-fg); padding: 11px 16px; border-radius: 10px; font-size: 14px; z-index: 60; max-width: calc(100vw - 32px); box-shadow: var(--shadow); }

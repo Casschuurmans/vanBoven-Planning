@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { supabase } from '../supabase';
+import { toLoginEmail } from '../lib/auth';
 
 export function Login() {
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -12,12 +13,12 @@ export function Login() {
     e.preventDefault();
     setErr('');
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { error } = await supabase.auth.signInWithPassword({ email: toLoginEmail(name), password });
     setBusy(false);
     if (error) {
       setErr(
         error.message.toLowerCase().includes('invalid')
-          ? 'Het e-mailadres of wachtwoord klopt niet.'
+          ? 'De gebruikersnaam of het wachtwoord klopt niet.'
           : 'Inloggen is niet gelukt: ' + error.message,
       );
     }
@@ -30,10 +31,19 @@ export function Login() {
           <b>Van Boven</b>
           <span>Aannemers</span>
         </div>
-        <h2 style={{ fontSize: 22 }}>Personeelsplanning</h2>
+        <h2 style={{ fontSize: 22 }}>Inloggen</h2>
         <label className="f">
-          E-mailadres
-          <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          Gebruikersnaam of e-mailadres
+          <input
+            type="text"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
         </label>
         <label className="f">
           Wachtwoord

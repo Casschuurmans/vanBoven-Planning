@@ -4,6 +4,8 @@ import { supabase } from './supabase';
 import { usePlanningData } from './data';
 import { mondayOf, todayISO } from './lib/dates';
 import { Login } from './components/Login';
+import { NoAccess } from './components/EmployeeHome';
+import { EmployeeApp } from './components/EmployeeApp';
 import { Board } from './components/Board';
 import { AbsencesView, EmployeesView, ProjectsView } from './components/Lists';
 import { AbsenceModal, AssignModal, ConfirmModal, EmployeeModal, ProjectModal } from './components/Modals';
@@ -33,7 +35,37 @@ export default function App() {
   }, []);
   if (session === undefined) return <div className="center">Laden…</div>;
   if (!session) return <Login />;
-  return <Shell session={session} />;
+  return <RoleGate session={session} />;
+}
+
+type Profile = { role: 'admin' | 'medewerker'; display_name: string | null; employee_id: string | null };
+type GateState = { s: 'loading' } | { s: 'ready'; profile: Profile | null } | { s: 'error'; message: string };
+
+/** Bepaalt na het inloggen welk deel van de app bij het account hoort. De echte beveiliging zit in de database. */
+function RoleGate({ session }: { session: Session }) {
+  const [state, setState] = useState<GateState>({ s: 'loading' });
+  useEffect(() => {
+    let off = false;
+    supabase
+      .from('profiles')
+      .select('role, display_name, employee_id')
+      .eq('user_id', session.user.id)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (off) return;
+        if (error) setState({ s: 'error', message: error.message });
+        else setState({ s: 'ready', profile: (data as Profile | null) ?? null });
+      });
+    return () => {
+      off = true;
+    };
+  }, [session.user.id]);
+
+  if (state.s === 'loading') return <div className="center">Laden…</div>;
+  if (state.s === 'error') return <NoAccess session={session} message={state.message} />;
+  if (state.profile?.role === 'admin') return <Shell session={session} />;
+  if (state.profile?.role === 'medewerker') return <EmployeeApp session={session} name={state.profile.display_name} employeeId={state.profile.employee_id} />;
+  return <NoAccess session={session} />;
 }
 
 function tabFromHash(): string {
