@@ -79,7 +79,19 @@ function tabFromHash(): string {
   return TABS.some((t) => t[0] === h) ? h : 'weekplanning';
 }
 
+/** Naam onder het icoon op het beginscherm. Medewerkers zien "Uren", beheerders "Planning". */
+function setAppName(name: string) {
+  document.title = name;
+  for (const n of ['apple-mobile-web-app-title', 'application-name']) {
+    document.querySelector(`meta[name="${n}"]`)?.setAttribute('content', name);
+  }
+}
+
 function Shell({ session }: { session: Session }) {
+  useEffect(() => {
+    setAppName('Planning');
+    return () => setAppName('Uren');
+  }, []);
   const { data, status, error, live, actions, reload } = usePlanningData();
   const [tab, setTab] = useState(tabFromHash);
   const [week, setWeek] = useState(() => mondayOf(todayISO()));
