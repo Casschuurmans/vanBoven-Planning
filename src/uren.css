@@ -119,3 +119,26 @@ button.u-line:hover { border-color: var(--gold); }
 .ah-day .ln em { color: var(--muted); font-style: normal; }
 .ah-day .ln pre { margin: 2px 0 0; font: inherit; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
 @media (max-width: 720px) { .ah-head { grid-template-columns: 1fr auto; } .ah-head .days { display: none; } }
+
+/* Beheerder: rapporten */
+.ar-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.ar-presets, .ar-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar-tabs { margin-bottom: 10px; }
+.ar-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+.ar-row.between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.ar-tbl th.num, .ar-tbl td.num { text-align: right; white-space: nowrap; }
+.ar-tbl td { vertical-align: top; }
+.ar-phead { grid-template-columns: 1fr auto; }
+.muted { color: var(--muted); font-weight: 400; }
+
+/* Beheerder: accounts */
+.ac-form { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.ac-form h3 { margin: 0; font-size: 16px; }
+.ac-pw { display: flex; gap: 6px; }
+.ac-pw input { flex: 1; min-width: 0; }
+.ac-done { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ac-cred { background: var(--surface); color: var(--fg); padding: 10px 12px; border-radius: 8px; font-size: 16px; line-height: 1.6; border: 1px solid var(--line); user-select: all; }
+.ac-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; }
+.ac-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.ac-pwrow { display: flex; gap: 6px; padding: 0 14px 12px; flex-wrap: wrap; }
+.ac-pwrow input { flex: 1; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; color: var(--fg); }

@@ -40,5 +40,18 @@ Later nieuwe medewerker? Stap 3 en 4 herhalen. Je kunt de lijst gewoon aanvullen
 - Alleen projecten met status "In uitvoering" zijn te kiezen.
 - Wachtwoord vergeten: Supabase > Authentication > Users > de gebruiker > Reset password / nieuw wachtwoord instellen.
 
-## Nog te bouwen (volgende fases)
-3b uren van een medewerker als beheerder zelf aanpassen · 4 rapporten en Excel-export · 5 accounts aanmaken vanuit de app.
+## Rapporten en Excel (fase 4)
+Tab **Rapporten**: kies een periode (of eigen datums), eventueel een medewerker of project, en bekijk de uren per medewerker per week, per project (klik een project open voor de uren per medewerker) of alle regels. Met **Exporteer naar Excel** krijg je een bestand met vijf tabbladen: per medewerker per week, per project, project per medewerker, alle regels (met werkzaamheden en materialen) en vrije uren. Met het vinkje "Alleen ingediende weken" tel je alleen definitieve uren mee.
+
+## Accounts aanmaken in de app (fase 5)
+Tab **Accounts**: kies een medewerker uit de planning, de gebruikersnaam wordt voorgesteld, er wordt een wachtwoord bedacht, klik op Account aanmaken. Je kunt hier ook een nieuw wachtwoord instellen, een account verwijderen (de uren blijven bewaard) en een kantooraccount (beheerder) aanmaken.
+
+**Eenmalig: de accountfunctie installeren in Supabase** (zonder dit werkt alleen de tab Accounts niet):
+1. Supabase > **Edge Functions** > **Deploy a new function** > **Via Editor**.
+2. Functienaam: `beheer-accounts` (precies zo).
+3. Wis de voorbeeldcode, plak de inhoud van `supabase/functions/beheer-accounts/index.ts` en klik op **Deploy function**.
+4. Laat de instelling "Verify JWT" **aan** staan (standaard). Je hoeft geen sleutels in te vullen, Supabase regelt die zelf.
+Daarna werkt de tab Accounts. Alleen een ingelogde beheerder kan de functie gebruiken.
+
+## Nog te bouwen (eventueel later)
+Uren van een medewerker als beheerder zelf aanpassen (nu: week heropenen).

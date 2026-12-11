@@ -7,6 +7,8 @@ import { Login } from './components/Login';
 import { NoAccess } from './components/EmployeeHome';
 import { EmployeeApp } from './components/EmployeeApp';
 import { AdminHours } from './components/AdminHours';
+import { AdminReports } from './components/AdminReports';
+import { AdminAccounts } from './components/AdminAccounts';
 import { Board } from './components/Board';
 import { AbsencesView, EmployeesView, ProjectsView } from './components/Lists';
 import { AbsenceModal, AssignModal, ConfirmModal, EmployeeModal, ProjectModal } from './components/Modals';
@@ -18,6 +20,8 @@ const TABS: [string, string][] = [
   ['medewerkers', 'Medewerkers'],
   ['afwezigheid', 'Afwezigheid'],
   ['uren', 'Uren'],
+  ['rapporten', 'Rapporten'],
+  ['accounts', 'Accounts'],
 ];
 
 type ModalState =
@@ -181,6 +185,8 @@ function Shell({ session }: { session: Session }) {
         {status === 'ready' && tab === 'medewerkers' && <EmployeesView data={data} ui={ui} actions={actions} />}
         {status === 'ready' && tab === 'afwezigheid' && <AbsencesView data={data} ui={ui} />}
         {status === 'ready' && tab === 'uren' && <AdminHours data={data} toast={toast} />}
+        {status === 'ready' && tab === 'rapporten' && <AdminReports data={data} />}
+        {status === 'ready' && tab === 'accounts' && <AdminAccounts data={data} toast={toast} myId={session.user.id} />}
       </main>
 
       {modal?.t === 'assign' && <AssignModal opts={modal.o} data={data} actions={actions} ui={ui} />}
